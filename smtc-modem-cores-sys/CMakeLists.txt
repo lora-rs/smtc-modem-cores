@@ -5,6 +5,7 @@ project(smtc-modem-cores)
 set(SMTC_MODEM_CORE_DIR "SWL2001/lbm_lib/smtc_modem_core")
 
 include_directories(
+  ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr20xx_driver/inc
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/sx126x_driver/src
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr11xx_driver/src
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/sx127x_driver/src
@@ -28,6 +29,12 @@ add_library(smtc-modem-cores STATIC
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/sx126x_driver/src/lr_fhss_v1_base_types.h
   ${SMTC_MODEM_CORE_DIR}/smtc_ral/src/ral_sx126x.c
   ${SMTC_MODEM_CORE_DIR}/smtc_ralf/src/ralf_sx126x.c
+  ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr20xx_driver/src/lr20xx_system.c
+  ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr20xx_driver/src/lr20xx_radio_common.c
+  ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr20xx_driver/src/lr20xx_radio_lora.c
+  ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr20xx_driver/src/lr20xx_radio_fifo.c
+  ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr20xx_driver/src/lr20xx_regmem.c
+  ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr20xx_driver/src/lr20xx_workarounds.c
   # lr11xx radio core + GNSS + RTToF; bootloader/crypto/WiFi modules are not
   # cherry-picked
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/lr11xx_driver/src/lr11xx_radio.c

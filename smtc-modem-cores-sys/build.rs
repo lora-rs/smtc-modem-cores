@@ -42,6 +42,17 @@ fn main() {
         .rustified_enum("sx127x_status_e")
         .rustified_enum("sx127x_hal_status_e")
         .rustified_enum("sx127x_radio_id_e")
+        .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_system.h")
+        .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_radio_common.h")
+        .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_radio_lora.h")
+        .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_radio_fifo.h")
+        .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_regmem.h")
+        .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_workarounds.h")
+        .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_hal.h")
+        .allowlist_function("lr20xx_.*")
+        .allowlist_type("lr20xx_.*")
+        // Packet status can contain reserved CR values from the wire.
+        .rustified_enum("lr20xx_(hal_status|status|system_.*|radio_common_.*|radio_lora_(sf|bw|crc|pkt_.*|cad_.*))_e")
         // sx128x: allowlist by pattern like lr11xx
         .allowlist_function("sx128x_.*")
         .allowlist_type("sx128x_.*")
