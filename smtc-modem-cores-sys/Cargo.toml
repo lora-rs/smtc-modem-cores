@@ -7,7 +7,7 @@ build = "build.rs"
 # Semtech's SWL2001 sources are Clear BSD; our glue adopts the same
 # license so the crate is uniformly licensed
 license = "BSD-3-Clause-Clear"
-description = "bindgen bindings to Semtech's SWL2001 reference radio drivers (sx126x, sx127x, sx128x, lr11xx)"
+description = "bindgen bindings to Semtech's SWL2001 reference radio drivers (sx126x, sx127x, sx128x, lr11xx, lr20xx)"
 repository = "https://github.com/lora-rs/smtc-modem-cores"
 # Ship only what the build compiles: without this list, cargo package pulls
 # the entire SWL2001 submodule (~105 MiB raw, over the crates.io compressed
@@ -19,6 +19,8 @@ include = [
     "SWL2001/LICENSE.txt",
     "SWL2001/LICENSES.txt",
     "SWL2001/lbm_lib/smtc_modem_core/radio_drivers/sx126x_driver/src/**",
+    "SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/**",
+    "SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/src/**",
     "SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr11xx_driver/src/**",
     "SWL2001/lbm_lib/smtc_modem_core/radio_drivers/sx127x_driver/src/**",
     "SWL2001/lbm_lib/smtc_modem_core/radio_drivers/sx128x_driver/src/**",
