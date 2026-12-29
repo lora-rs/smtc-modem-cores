@@ -49,6 +49,8 @@ fn main() {
         .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_regmem.h")
         .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_workarounds.h")
         .header("SWL2001/lbm_lib/smtc_modem_core/radio_drivers/lr20xx_driver/inc/lr20xx_hal.h")
+        .header("src/lr20xx_pa.h")
+        .allowlist_var("lr20xx_pa_.*")
         .allowlist_function("lr20xx_.*")
         .allowlist_type("lr20xx_.*")
         // Packet status can contain reserved CR values from the wire.

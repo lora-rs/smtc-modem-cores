@@ -16,6 +16,7 @@ include = [
     "build.rs",
     "CMakeLists.txt",
     "src/**",
+    "SWL2001/lbm_examples/radio_hal/lr20xx_pa_pwr_cfg.h",
     "SWL2001/LICENSE.txt",
     "SWL2001/LICENSES.txt",
     "SWL2001/lbm_lib/smtc_modem_core/radio_drivers/sx126x_driver/src/**",
