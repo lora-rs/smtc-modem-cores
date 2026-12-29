@@ -410,6 +410,19 @@ extern "C" fn lr20xx_hal_wakeup(_: *const ffi::c_void) -> Hal {
     OK
 }
 
+/// Reference matching-network tables from SWL2001's example BSP.
+/// Index zero corresponds to -10 dBm on LF and -17 dBm on HF.
+pub fn pa_table(high_band: bool) -> &'static [lr20xx_pa_entry] {
+    // Both arrays are immutable C globals with static storage duration.
+    unsafe {
+        if high_band {
+            &lr20xx_pa_hf
+        } else {
+            &lr20xx_pa_lf
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -461,18 +474,5 @@ mod tests {
         assert_eq!(b.fifo_write_tx(&[5]), Status::Ok);
         assert_eq!(a.inner.0, [vec![0, 2, 3, 4]]);
         assert_eq!(b.inner.0, [vec![0, 2, 5]]);
-    }
-}
-
-/// Reference matching-network tables from SWL2001's example BSP.
-/// Index zero corresponds to -10 dBm on LF and -17 dBm on HF.
-pub fn pa_table(high_band: bool) -> &'static [lr20xx_pa_entry] {
-    // Both arrays are immutable C globals with static storage duration.
-    unsafe {
-        if high_band {
-            &lr20xx_pa_hf
-        } else {
-            &lr20xx_pa_lf
-        }
     }
 }
