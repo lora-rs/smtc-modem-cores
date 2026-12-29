@@ -19,6 +19,7 @@ add_compile_definitions(SX1272 SX1276)
 
 # Add library using the variable
 add_library(smtc-modem-cores STATIC
+  src/lr20xx_pa.c
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/sx126x_driver/src/sx126x.c
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/sx126x_driver/src/sx126x.h
   ${SMTC_MODEM_CORE_DIR}/radio_drivers/sx126x_driver/src/sx126x_hal.h
