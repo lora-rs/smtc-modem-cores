@@ -70,6 +70,10 @@ impl<I> Context<I> {
         }
         .into()
     }
+    pub fn read_register(&mut self, address: u32, value: &mut u32) -> Status {
+        unsafe { lr20xx_regmem_read_regmem32(self.ptr(), address, value, 1) }.into()
+    }
+
     pub fn write_register(&mut self, address: u32, value: u32) -> Status {
         unsafe { lr20xx_regmem_write_regmem32(self.ptr(), address, &value, 1) }.into()
     }
