@@ -2,6 +2,7 @@
 #![allow(non_upper_case_globals)]
 
 pub mod lr11xx;
+pub mod lr20xx;
 pub mod sx126x;
 pub mod sx127x;
 pub mod sx128x;
